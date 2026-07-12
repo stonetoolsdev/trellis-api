@@ -62,6 +62,7 @@ class EventController extends Controller
         'roleAssignments.eventRole',
         'roleAssignments.user',
         'inventory.inventoryItem',
+        'notes.user',
       ])
     );
   }

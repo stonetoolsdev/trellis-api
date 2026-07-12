@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\EventRoleAssignmentController;
 use App\Http\Controllers\Api\EventInventoryController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\SearchController;
+use App\Http\Controllers\Api\TaskListTemplateController;
+use App\Http\Controllers\Api\NoteController;
 
 Route::prefix('v1')->group(function () {
 
@@ -96,5 +98,13 @@ Route::prefix('v1')->group(function () {
 
     // Search
     Route::get('search', [SearchController::class, 'index']);
+
+
+    // Task List Templates
+    Route::apiResource('task-list-templates', TaskListTemplateController::class);
+    Route::post('task-list-templates/{taskListTemplate}/apply', [TaskListTemplateController::class, 'apply']);
+
+    // Notes
+    Route::apiResource('notes', NoteController::class);
   });
 });

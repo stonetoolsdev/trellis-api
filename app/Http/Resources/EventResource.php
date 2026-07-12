@@ -60,6 +60,16 @@ class EventResource extends JsonResource
           'other_description' => $i->other_description,
         ]);
       }),
+      'notes' => $this->whenLoaded('notes', function () {
+        return $this->notes->map(fn($note) => [
+          'id' => $note->id,
+          'title' => $note->title,
+          'body' => $note->body,
+          'user' => ['id' => $note->user->id, 'name' => $note->user->name],
+          'created_at' => $note->created_at,
+          'updated_at' => $note->updated_at,
+        ]);
+      }),
     ];
   }
 }

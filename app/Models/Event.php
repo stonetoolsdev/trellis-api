@@ -100,4 +100,9 @@ class Event extends Model
   {
     return $this->belongsTo(Project::class);
   }
+
+  public function notes()
+  {
+    return $this->hasMany(Note::class)->latest();
+  }
 }
